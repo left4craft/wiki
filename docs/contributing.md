@@ -10,7 +10,7 @@ Contact **Eartharoid** for instructions.
 
 ## Previews
 
-When you open a pull request to the main branch, you should see a build preview of what the wiki will look like after your pull request is merged. Please verify the formatting is correct.
+For pull requests from branches in this repository, use the Cloudflare Pages preview to check the formatting before merging into `master`. [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) skips previews for forks. If you're working from a fork, follow the [local build instructions](https://github.com/left4craft/wiki#build-locally) and run `mkdocs serve`.
 
 ## Resources
 
