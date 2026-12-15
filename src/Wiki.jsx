@@ -141,7 +141,7 @@ function Wiki({ site, prefetch }) {
   useLayoutEffect(() => {
     clearTimeout(window.wikiStartup)
     document.documentElement.classList.add('js')
-    document.title = page.title + ' · ' + site.name
+    document.title = page.documentTitle
     document.querySelector('meta[name="description"]').content = page.description
     const canonical = document.querySelector('link[rel="canonical"]')
     if (page.canonical) {
@@ -154,7 +154,7 @@ function Wiki({ site, prefetch }) {
       previous.current = page.path
       article.current.focus({ preventScroll: true })
     }
-  }, [page, site.name])
+  }, [page])
 
   function follow(event) {
     if (

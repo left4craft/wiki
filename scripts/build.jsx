@@ -31,13 +31,24 @@ for (const name of ['@fontsource-variable/plus-jakarta-sans', '@fontsource/jerse
   copyFileSync(`node_modules/${name}/LICENSE`, join(out, 'assets', name.split('/').at(-1) + '-LICENSE.txt'))
 }
 
+function pageData({ html, updated, ...meta }) {
+  // Left4Status identifies the homepage by its title in the initial HTML.
+  const documentTitle = meta.path === '/' ? site.name : meta.title + ' · ' + site.name
+  return {
+    ...meta,
+    documentTitle,
+    content: html == null ? null : compile(html, meta.headings),
+    updated: updated && compile(updated),
+  }
+}
+
 // Each HTML entry includes only its own article. Later navigations load the
 // same data by content hash, never another HTML shell or a Markdown parser.
 site.routes = {}
 site.year = new Date().getUTCFullYear()
 const documents = new Map()
-for (const { html, updated, ...meta } of pages) {
-  const data = { ...meta, content: compile(html, meta.headings), updated: updated && compile(updated) }
+for (const page of pages) {
+  const data = pageData(page)
   documents.set(data.path, data)
   const json = JSON.stringify(data)
   const hash = createHash('sha256').update(json).digest('hex').slice(0, 16)
@@ -45,7 +56,7 @@ for (const { html, updated, ...meta } of pages) {
   writeFileSync(join(out, file), json)
   site.routes[data.path] = '/' + file
 }
-documents.set('/404.html', { path: '/404.html', title: 'Page not found', description: site.name })
+documents.set('/404.html', pageData({ path: '/404.html', title: 'Page not found', description: site.name }))
 
 const handler = createStaticHandler(
   routes(site, ({ request }) => documents.get(new URL(request.url).pathname)),

@@ -1,6 +1,7 @@
 """Run after mkdocs build --strict. Only uses the standard library."""
 
 import json
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -37,6 +38,14 @@ class ThemeTests(unittest.TestCase):
             "/" + path.parent.relative_to(SITE).as_posix().strip("."): Page(path)
             for path in SITE.rglob("index.html")
         }
+
+    def test_status_probe_homepage_title(self):
+        # Left4Status checks the first title in the first 64 KiB without running JS.
+        with (SITE / "index.html").open("rb") as home:
+            head = home.read(64 * 1024)
+        title = re.search(rb"<title\b[^>]*>([^<]*)</title>", head, re.I)
+        self.assertIsNotNone(title)
+        self.assertEqual(title[1], b"Left4Craft Wiki")
 
     def test_article_layout(self):
         self.assertIn("/", self.pages)

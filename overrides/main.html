@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102625">
-  <title>{{ route.data.title | e }} · {{ config.site_name | e }}</title>
+  <title>{{ route.data.documentTitle | e }}</title>
   <meta name="description" content="{{ route.data.description | e }}">
   {% if page %}<link rel="canonical" href="{{ page.canonical_url | e }}">{% endif %}
   <link rel="icon" type="image/png" href="/img/brand.png">

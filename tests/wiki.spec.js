@@ -25,6 +25,8 @@ test('guides, search and history share a single React app', async ({ page }) => 
   await expect(page.locator('h1')).toContainText('Grief Prevention')
   await page.goForward()
   await expect(page.locator('#left4chat-commands')).toBeInViewport()
+  await page.locator('header').getByRole('link', { name: 'Wiki' }).click()
+  await expect(page).toHaveTitle('Left4Craft Wiki')
   expect(await header.evaluate((node) => node.isConnected)).toBe(true)
   expect(documents).toHaveLength(1)
   expect(errors).toEqual([])
