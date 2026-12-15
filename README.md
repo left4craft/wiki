@@ -1,29 +1,40 @@
 # Left4Craft Wiki
 
-[wiki.left4craft.org](https://wiki.left4craft.org): [Contributing](https://wiki.left4craft.org/contributing)
+[Read the wiki](https://wiki.left4craft.org) · [Contributing guide](https://wiki.left4craft.org/contributing/)
 
 ## How to edit
 
-Anyone with a GitHub can contribute by forking, editing, and making a pull request. *If you spot a small mistake, you can create an [issue](https://github.com/Left4Craft/wiki/issues) to get someone else to fix it.*
+Use **Edit this page** below an article to open its Markdown file on GitHub. Fork the repository, make your changes and open a pull request. You can also [report a mistake](https://github.com/Left4Craft/wiki/issues).
 
-There is an edit button at the top (to the right of the title) on every wiki page. Clicking it will take you to the corresponding markdown file.
-Pages are stored in `/docs`.
-The wiki uses [PyMdown](https://facelessuser.github.io/pymdown-extensions/) ([MkDocs-Material extension](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/)) markdown.
+Add new guides under `docs/`. For example, `docs/gamemodes/survival.md` becomes `/gamemodes/survival/`. Use `index.md` for a folder's landing page. Start with a level-one heading and use relative links such as `[Rules](../rules.md#rules)`. MkDocs discovers pages and builds the navigation and search index automatically. A folder's optional `.pages` file controls ordering and section titles. Adding a page requires no React changes.
 
-> Collaborators (regular editors) or Left4Craft org/team members have write access and will not need to fork
+The wiki supports [PyMdown](https://facelessuser.github.io/pymdown-extensions/), including admonitions, expandable details, keyboard shortcuts and emoji. Preserve heading IDs when renaming sections so existing links still work. The home page cards use the `modes` list and `<!-- game modes -->` marker in `docs/index.md`.
 
 ## Build locally
 
-From the repository root, use Python 3.13 to build the wiki in `site/`.
+Use Python 3.13 and Node 24. From the wiki repository root, run the following commands.
 
 ```sh
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-mkdocs build --strict
+npm ci
+npm run dev
 ```
 
-Use `mkdocs serve` for live editing or `npx wrangler@4 pages dev` to test the built site with Cloudflare's local server.
+`npm run dev` runs `mkdocs serve` with live reload. `npm run build` runs `mkdocs build --strict` and writes the complete static site to `site/`. Use `npx wrangler@4 pages dev` to preview that build locally.
+
+## React application
+
+[The MkDocs hook](scripts/wiki.py) passes the rendered Markdown, navigation and Git metadata to [the build script](scripts/build.jsx). It converts HTML into React element data, prerenders every route and bundles the browser app with esbuild. [The HTML template](overrides/main.html) includes the initial article and its data. The site needs no Node server in production.
+
+[The React app](src/Wiki.jsx) uses React Router and the same [Ember Pixel](https://github.com/left4craft/design) header, footer and components as the main website. [The client](src/client.jsx) hydrates the current route, prefetches articles on link hover or focus and caches them for the session. Other domains, downloads and modified clicks use normal browser navigation. Press `/` to search the full MkDocs index.
+
+To upgrade the design system, update the Git revision of `@left4craft/ui` in `package.json`, run `npm install` and commit both npm files. Generated assets stay in `site/`.
+
+## Tests
+
+Run `npm test` for the strict build and static checks. For browser coverage, install Chromium once with `npx playwright install chromium` and run `npm run test:e2e`. These tests cover in-app navigation, history, search, mobile menus and direct links with JavaScript disabled.
 
 ## Deploy to Cloudflare Pages
 
@@ -38,6 +49,6 @@ The [left4craft-wiki Pages project](https://left4craft-wiki.pages.dev/) uses Clo
 | Build command | `mkdocs build` |
 | Build output directory | `site` |
 
-The [Pages build environment](https://developers.cloudflare.com/pages/framework-guides/deploy-an-mkdocs-site/) installs `requirements.txt` automatically. Both production and preview builds set `PYTHON_VERSION=3.13`. Pushes to `master` publish the site. Other branches get preview deployments.
+Keep automatic dependency installation enabled for both `requirements.txt` and `package-lock.json`, including dev dependencies. Use `PYTHON_VERSION=3.13` and `NODE_VERSION=24` for production and preview builds. Pushes to `master` publish the site. Other branches get preview deployments.
 
 The custom domain is `wiki.left4craft.org`. Its [Pages configuration](https://developers.cloudflare.com/pages/configuration/custom-domains/) requires both the domain association in Pages and a `wiki` CNAME pointing to `left4craft-wiki.pages.dev` in the `left4craft.org` zone. To troubleshoot, compare the home page, search, and a nested page like `/gamemodes/survival/` on both hosts over HTTPS.

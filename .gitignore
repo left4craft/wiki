@@ -1,3 +1,8 @@
 site/
 .venv/
 .wrangler/
+
+node_modules/
+__pycache__/
+test-results/
+playwright-report/

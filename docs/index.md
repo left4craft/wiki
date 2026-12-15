@@ -1,25 +1,36 @@
 ---
-authors: 
- - eartharoid
+title: Home
+authors:
+  - eartharoid
+modes:
+  - id: survival
+    name: Survival
+    url: gamemodes/survival/
+    description: Claim land, trade and build a base.
+  - id: creative
+    name: Creative
+    url: gamemodes/creative/
+    description: Design and build on your own plot.
+  - id: partygames
+    name: Partygames
+    url: gamemodes/partygames/
+    description: Play minigames with friends.
 ---
-# Home
+# Left4Craft Wiki {#home}
 
-!!! info ""
-	This is not Left4Craft's home page -  click [here](https://www.left4craft.org) to go to the portal page.
+New to Left4Craft? Start with [how to join](welcome.md#how-to-join) and read the [server rules](rules.md). You can also visit the [Left4Craft portal](https://www.left4craft.org).
 
-## **Welcome to Left4Craft's Wiki.**
+## Game modes {#welcome-to-left4crafts-wiki}
 
-**If you are a new player**, please read the [welcome](/welcome) page and [the rules](/rules).
-
-The wiki is home to useful information, such as user commands an permissions, and guides, such as [how to claim](/claims).
-
-Please note that the wiki is incomplete and may be missing some information. If you would like to contribute[^1] to the wiki, see the [contributing](/contributing) guide.
+<!-- game modes -->
 
 ## Using the wiki
 
-To the left is the navigation pane which links all of the pages together. If you are looking for something specific, you can use the search box above, which searches page titles and their content. On the right of the page is the table of contents which shows where on a page you are and can be used to jump to a specific section.
+Search for a command or browse the guides to learn [how to claim land](claims.md), [send private messages](essentials.md#left4chat-commands) or [trade with other players](economy.md#trade).
 
-??? note "Note for mobile viewers"
-	The left and right sidebars may not appear on smaller devices. On mobile devices you must click on the "hamburger" menu icon at the top left on the screen to see the navigation pane. Clicking on the page you are already on will open the contents panel.
+??? note "Navigation on smaller screens"
+    Open **Guides** to browse the wiki. On longer pages, use **On this page** to jump to a section.
+
+Some guides are still incomplete. If you spot a gap, see [how to contribute](contributing.md).[^1]
 
 [^1]: Players who make meaningful contributions may receive in-game rewards.

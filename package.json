@@ -1,0 +1,28 @@
+{
+  "name": "left4craft-wiki",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "mkdocs serve",
+    "build": "mkdocs build --strict",
+    "test": "npm run build && python -m unittest discover -s tests",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "@left4craft/ui": "github:left4craft/design#8fddaa8f034aba50309e2e2e3436a462bc5b4984209eb0c784097d5d39292ad2",
+    "lucide-react": "^0.564.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.10.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "esbuild": "0.28.2",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-to-jsx-runtime": "^2.3.6",
+    "tsx": "^4.23.16"
+  }
+}

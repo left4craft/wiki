@@ -1,6 +1,6 @@
 # Essentials
 
-This page explains the 'EssentialsX' plugin (on [Survival](/gamemodes/survival) and [Creative](/creative)), and other essential commands, such as those of Left4Chat.
+This page explains the 'EssentialsX' plugin (on [Survival](/gamemodes/survival) and [Creative](gamemodes/creative.md)), and other essential commands, such as those of Left4Chat.
 
 EssentialsX provides basic features like homes, teleportation, and the economy.
 

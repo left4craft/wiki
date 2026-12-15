@@ -71,7 +71,7 @@ Anyone found to have breached the rules may face [punishment as described below]
 
 <span id="5a"><a href="#5a">5a.</a> Use of unintended duplication methods is forbidden</span>
 
-<span id="5b"><a href="#b">5b.</a> Report glitches or bugs immediately,  do not exploit them</span>
+<span id="5b"><a href="#5b">5b.</a> Report glitches or bugs immediately,  do not exploit them</span>
 
 <span id="5c"><a href="#5c">5c.</a> Do not use any unauthorised clients or mods. See [authorised modifications](#authorised-modifications)</span>
 

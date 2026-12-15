@@ -5,41 +5,22 @@ site_author: Left4Craft
 site_url: https://wiki.left4craft.org
 
 # Repository
-repo_name: left4craft/wiki
+edit_uri: edit/master/docs/
 repo_url: https://github.com/left4craft/wiki
 
-# Copyright
-copyright: '&copy; 2022 Left4Craft'
-
-# Configuration
 theme:
-  name: material
+  name: null
   custom_dir: overrides/
-  language: en
-  palette:
-    scheme: slate
-    primary: green
-    accent: light green
-  font:
-    text: Roboto
-    code: Roboto Mono
-  features:
-    - instant
-  logo: /img/logo.png
-  favicon: /img/favicon.ico
+  static_templates: [404.html]
+  search_index_only: true
 
-# Extras
-extra:
-  social:
-    - icon: fontawesome/solid/house
-      link: https://www.left4craft.org
-    - icon: fontawesome/brands/github-alt
-      link: https://github.com/left4craft
+hooks:
+  - scripts/wiki.py
 
-# Google Analytics
-#google_analytics:
-#  - UA-XXXXXXXX-X
-#  - auto
+watch:
+  - src
+  - scripts
+  - overrides
 
 plugins:
   - search # necessary for search to work

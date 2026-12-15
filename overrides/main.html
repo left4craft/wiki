@@ -1,0 +1,30 @@
+{% set wiki = render_wiki(nav) -%}
+{% set route = wiki.pages[page.abs_url if page else '/404.html'] -%}
+<!doctype html>
+<html lang="en" class="l4c-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102625">
+  <title>{{ route.data.title | e }} · {{ config.site_name | e }}</title>
+  <meta name="description" content="{{ route.data.description | e }}">
+  {% if page %}<link rel="canonical" href="{{ page.canonical_url | e }}">{% endif %}
+  <link rel="icon" type="image/png" href="/img/brand.png">
+  <link rel="preconnect" href="https://www.left4craft.org">
+  {% for font in wiki.fonts %}<link rel="preload" href="{{ font }}" as="font" type="font/woff2" crossorigin>{% endfor %}
+  <script>
+    // Reserve the interactive layout before first paint, including on mobile.
+    document.documentElement.classList.add('js')
+    window.wikiStartup = setTimeout(() => document.documentElement.classList.remove('js'), 15000)
+    try {
+      if (localStorage.getItem('l4c-theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ wiki.css }}">
+  <script type="module" src="{{ wiki.js }}" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+  <div id="root">{{ route.html }}</div>
+  <script id="wiki-data" type="application/json">{{ {'site': wiki.site, 'page': route.data} | tojson }}</script>
+</body>
+</html>
