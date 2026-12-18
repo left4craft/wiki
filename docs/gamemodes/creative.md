@@ -1,13 +1,17 @@
+---
+document_title: Creative plot commands and permissions
+description: Claim a 101 × 101 plot on Left4Craft Creative. Compare /p add and /p trust for building with friends, merge adjacent plots and manage access.
+---
 # Creative
 
 !!! hint "How to join"
 	Type `/creative` to join the Creative server
 
-In creative, each play gets 1 or more large (101*101) flat plots. You can use this space to design your Survival base, test redstone, or just be creative.
+In Creative, each player gets one or more flat plots measuring 101 × 101 blocks. You can use this space to design your Survival base, test redstone, or just be creative.
 
 ## Commands
 
-All plotme commands are called with `/plot` or `/p`. Global commands listed on the [essentials](/essentials) page also apply.
+All plotme commands are called with `/plot` or `/p`. Global commands listed on the [essentials](../essentials.md) page also apply.
 
 Command        |Arguments               |Description|
 ---------------|------------------------|--------------------|
@@ -23,4 +27,4 @@ Command        |Arguments               |Description|
 
 ## Rank Information
 
-Information on each rank, including how many plots they can claim and world edit permissions, can be found at the [shop](https://www.left4craft.org/shop/)
+Information on each rank, including how many plots they can claim and world edit permissions, can be found at the [shop](https://www.left4craft.org/shop)

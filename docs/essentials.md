@@ -1,6 +1,10 @@
+---
+document_title: EssentialsX and private message commands
+description: Find EssentialsX commands for Left4Craft Survival and Creative. Learn how to send a private message with /msg and reply with /r in Left4Chat.
+---
 # Essentials
 
-This page explains the 'EssentialsX' plugin (on [Survival](/gamemodes/survival) and [Creative](gamemodes/creative.md)), and other essential commands, such as those of Left4Chat.
+This page explains the 'EssentialsX' plugin (on [Survival](gamemodes/survival.md) and [Creative](gamemodes/creative.md)), and other essential commands, such as those of Left4Chat.
 
 EssentialsX provides basic features like homes, teleportation, and the economy.
 

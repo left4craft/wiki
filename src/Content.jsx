@@ -56,6 +56,7 @@ function render(node, key, page, context) {
   const classes = props.className?.split(' ') || []
   const children = (nodes = items, parent = tag) => nodes.map((child, i) => render(child, i, page, parent))
 
+  if (tag === 'img') return <img key={key} {...props} draggable={false} />
   if (tag === 'h1') {
     return (
       <div className="l4c-title" key={key}>
@@ -71,7 +72,7 @@ function render(node, key, page, context) {
     return (
       <div key={key} className="modes">
         {page.modes.map((mode) => (
-          <GameModeCard key={mode.id} mode={mode.id} name={mode.name} href={mode.url}>
+          <GameModeCard key={mode.id} mode={mode.id} name={mode.name} href={mode.url} draggable={false}>
             {mode.description}
           </GameModeCard>
         ))}

@@ -28,7 +28,7 @@ function Header() {
       href={portal + '/'}
       brand={
         <>
-          <img src="/img/brand.png" width="39" height="39" alt="" />
+          <img src="/img/brand.png" width="39" height="39" alt="" draggable={false} />
           Left4Craft
         </>
       }
@@ -130,6 +130,11 @@ function wikiLink(event, manifest) {
   if (manifest[url.pathname]) return url
 }
 
+// Browsers can start dragging the enclosing link even on a non-draggable image.
+function preventImageDrag(event) {
+  if (event.target.matches('img, a:has(img)')) event.preventDefault()
+}
+
 function Wiki({ site, prefetch }) {
   const page = useLoaderData()
   const location = useLocation()
@@ -143,13 +148,12 @@ function Wiki({ site, prefetch }) {
     document.documentElement.classList.add('js')
     document.title = page.documentTitle
     document.querySelector('meta[name="description"]').content = page.description
-    const canonical = document.querySelector('link[rel="canonical"]')
     if (page.canonical) {
-      const link = canonical || document.createElement('link')
-      link.rel = 'canonical'
-      link.href = page.canonical
-      if (!canonical) document.head.append(link)
-    } else canonical?.remove()
+      document.querySelector('meta[property="og:title"]').content = page.documentTitle
+      document.querySelector('meta[property="og:description"]').content = page.description
+      document.querySelector('meta[property="og:url"]').content = page.canonical
+      document.querySelector('link[rel="canonical"]').href = page.canonical
+    }
     if (previous.current !== page.path) {
       previous.current = page.path
       article.current.focus({ preventScroll: true })
@@ -178,8 +182,10 @@ function Wiki({ site, prefetch }) {
     if (url) prefetch(url.pathname)
   }
 
+  // Leave the noindex 404 shell via a normal document navigation.
+  const handlers = page.canonical && { onClick: follow, onMouseOver: warm, onFocus: warm, onTouchStart: warm }
   return (
-    <div className="wiki" onClick={follow} onMouseOver={warm} onFocus={warm} onTouchStart={warm}>
+    <div className="wiki" onDragStart={preventImageDrag} {...handlers}>
       <a className="skip" href="#article">
         Skip to content
       </a>

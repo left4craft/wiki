@@ -1,31 +1,40 @@
-# Grief Prevention
+---
+title: Land claims
+document_title: GriefPrevention commands and land claims
+description: Protect your first home on Left4Craft with a chest. Learn how to mark a claim with a golden shovel, check its boundaries and give friends building access.
+---
+# How to claim land on Left4Craft {#grief-prevention}
 
-Left4Craft uses the Grief Prevention Plugin to allow players an opportunity to protect their land and valuables against mobs, griefing and other troublesome events.
+Left4Craft uses the GriefPrevention plugin on [Survival](gamemodes/survival.md). A land claim protects your builds and lets you choose who can make changes. If you already have a claim, [jump to the commands](#commands).
 
-## Basics
+## Your first claim {#basics}
 
-Your first claim can be started by placing a chest on the ground, which will automatically claim a 9x9 area centered on the chest. There are temporary indicators to show the borders of your land claim. You may only have one automatic chest claim at a time.
+Place your first chest on unclaimed ground. Temporary markers show the edges of a 9 × 9 area centered on the chest. You can have only one automatic chest claim at a time.
 
-To claim land manually, you will first need to aquire a golden shovel with `/kit claim`. With the shovel right click two corners of land, the claim must be a minimum of five blocks wide and use at least 100 claim blocks. You can check see the border indicators of your claim at any time by right-clicking a block inside your claim with a stick. To get the indicators to go away, right-click a block outside of your claim.
+To make a claim by hand:
 
-All land claims extend to the skybox, and automatically extend down as the claim owner digs underneath their claim. This way, people mining far underneath your claim will not be affected unless you dig down there yourself.
+1. Run `/kit claim` to get a golden shovel.
+2. With the shovel, right-click two opposite corners of the land you want to claim. The claim must be at least five blocks wide and use at least 100 claim blocks.
+3. Right-click a block inside the claim with a stick to check the boundaries. Right-click outside the claim to hide the markers.
+
+All claims extend up to the sky and down as the owner digs. Players can still mine below your claim until you dig down that far.
 
 For more information, you can read the book in-game "How to Claim Land" or watch [this video](https://www.youtube.com/watch?v=VDsjXB-BaE0&list=PL6diNfcl9_VzUvUvQWrDsQfYoSs3Oizly&index=2) (credit to Big Scary for both).
 
-## Commands
+## GriefPrevention commands {#commands}
 
-| Command                                 | Description                                                              |
-|:----------------------------------------|:-------------------------------------------------------------------------|
-|/kit claim                               |Can be used once a day to aquire a golden shovel
-|/buyclaimblocks                          |Purchase claim blocks for 1 credit each                            
-|/sellclaimblocks                         |Sell claim blocks for 1 credit each
-|/abandonclaim                            |Delete a land claim
-|/claimexplosions                         |Toggles if explosions are allowed in the claim
-|/trust                                   |Gives another player permission to edit in your claim
-|/untrust                                 |Revokes any permissions granted to a player in your claim
-|/accesstrust                             |Gives a player permission to use your buttons, levers, and beds
-|/containertrust                          |Gives a player permission to use your buttons, levers, beds, crafting gear, containers, and animals
-|/trustlist                               |Lists the permissions for the claim you're standing in
-|/subdivideclaim                          |Switches your shovel to subdivision mode, so you can subdivide your claims.
-|/claimslist                              |Returns a list of claims and their coordinates
+On Left4Craft, `/kit claim` gives you a golden shovel once a day. Use these commands to manage your claims and permissions.
 
+| Command | What it does |
+| --- | --- |
+| `/claimslist` | List your claims and their coordinates. |
+| `/trustlist` | Check who has permission to use the claim you’re standing in. |
+| `/trust` | Let a player build in your claim. |
+| `/accesstrust` | Let a player use buttons, levers and beds. |
+| `/containertrust` | Let a player use buttons, levers, beds, crafting gear, containers and animals. |
+| `/untrust` | Revoke a player’s permissions in your claim. |
+| `/buyclaimblocks` | Buy claim blocks for one credit each. |
+| `/sellclaimblocks` | Sell claim blocks for one credit each. |
+| `/subdivideclaim` | Switch your shovel to subdivision mode to split a claim into smaller areas. |
+| `/claimexplosions` | Turn explosions on or off in a claim. |
+| `/abandonclaim` | Delete a land claim. |

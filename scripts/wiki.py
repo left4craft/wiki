@@ -38,6 +38,7 @@ def document(page, config):
     return {
         "path": page.abs_url,
         "title": unescape(page.title),
+        "titleOverride": page.meta.get("document_title"),
         "canonical": page.canonical_url,
         "description": page.meta.get("description") or config.site_description,
         "editHref": page.edit_url,

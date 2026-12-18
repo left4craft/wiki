@@ -1,3 +1,7 @@
+---
+document_title: Discord bot commands
+description: Find the help commands for Left4Bot, Left4Music and Minecord and see where to use them on the Left4Craft Discord server.
+---
 # Bots
 
 There are 3 main bots. Please use commands in [#bots-and-music](https://discord.com/channels/424571587413540874/424889063179419659).

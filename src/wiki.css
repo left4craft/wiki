@@ -1,4 +1,7 @@
+html { scrollbar-gutter: stable; }
 body { margin: 0; }
+img, a:has(img) { -webkit-user-drag: none; }
+img { user-select: none; }
 [hidden] { display: none !important; }
 .skip {
   position: absolute;
@@ -87,7 +90,15 @@ search [role="status"]:not(:empty) { margin: 12px 8px; font-size: 13px; }
 .l4c-article .headerlink:focus-visible { opacity: 1; }
 .l4c-title .headerlink { margin-top: .8em; }
 .l4c-article [id]:target { text-decoration: underline var(--l4c-accent) 2px; text-underline-offset: 5px; }
-.l4c-article .twemoji svg { width: 1.2em; height: 1.2em; fill: currentColor; vertical-align: middle; }
+.l4c-article img.twemoji,
+.l4c-article .twemoji svg {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  border-radius: 0;
+  fill: currentColor;
+}
 .l4c-article .l4c-table { overflow-wrap: normal; }
 .l4c-table :is(td, th) { vertical-align: top; }
 .l4c-table td { min-width: 144px; }
@@ -140,7 +151,18 @@ search [role="status"]:not(:empty) { margin: 12px 8px; font-size: 13px; }
 }
 @media (max-width: 880px) {
   html:not(.js) .l4c-header nav { flex-wrap: wrap; padding: 12px 0; }
-  html:not(.js) .l4c-header nav > div { position: static; order: 3; display: flex; flex-wrap: wrap; }
+  html:not(.js) .l4c-header nav > div {
+    position: static;
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  html:not(.js) .l4c-header nav > div a { padding: 10px min(1.4vw, 12px); font-size: clamp(12px, 4vw, 14px); }
+  html:not(.js) .l4c-header .l4c-brand img { display: block; }
 }
 @media (max-width: 760px) {
   main { grid-template-columns: minmax(0, 1fr); padding: 20px 0 48px; gap: 12px; }
@@ -148,6 +170,8 @@ search [role="status"]:not(:empty) { margin: 12px 8px; font-size: 13px; }
   .page-contents { grid-row: 2; }
   #article { grid-row: 3; margin-top: 8px; }
   .l4c-article { font-size: 15px; }
+  /* Reserve space for the absolute permalink after a full line of text. */
+  .l4c-article :has(> .headerlink) { padding-inline-end: 12px; }
   .js .l4c-guides button[aria-expanded] { display: flex; }
   .js .l4c-guides button[aria-expanded="false"] + #groups { display: none; }
   #groups section { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }

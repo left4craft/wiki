@@ -1,3 +1,7 @@
+---
+document_title: Minecraft world downloads and seeds
+description: Find seeds and downloads for past Left4Craft Survival worlds. Save just the regions containing your builds or combine the Nether and End with your local world.
+---
 # Old worlds
 
 So you can continue to enjoy your builds long after we update and reset, we make previous worlds available to download for as long as possible.

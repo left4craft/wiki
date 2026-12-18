@@ -1,8 +1,12 @@
+---
+document_title: Survival economy, market and trading commands
+description: Sell items on the Left4Craft market with /mt. Check your balance with /bal or use /trade to exchange items, money, XP or claim blocks with another player.
+---
 # Economy
 
-Money can be earned by voting at [voting](https://www.left4craft.org/vote/), trading with players, participating in [count to a million](https://discord.com/channels/424571587413540874/779454172826697728) in the Discord server or selling items to the market.
+Money can be earned by [voting](https://www.left4craft.org/vote), trading with players, participating in [count to a million](https://discord.com/channels/424571587413540874/779454172826697728) in the Discord server or selling items to the market.
 
-Trade can take take place either on the [public marketplace](#market), or privately through [`/trade`](#trade).
+Trade can take place either on the [public marketplace](#market) or privately through [`/trade`](#trade).
 
 ## Earnings per action
 | Action                     | Earnings |

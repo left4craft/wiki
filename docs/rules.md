@@ -1,8 +1,11 @@
+---
+description: Read the Left4Craft community rules and see how staff handle violations, including the possible consequences for each offence.
+---
 # Rules & Punishments
 
 Left4Craft is intended to be a safe and friendly community of players of different ages. The rules are enforced to ensure all members are treated fairly and can have fun.
 
-The rules apply to all players/members of the community. Donating does not make you exempt; *however, we're not saying we won't unban you if you donate post-punishment*. :wink:
+The rules apply to all players/members of the community. Donating does not make you exempt; *however, we're not saying we won't unban you if you donate post-punishment*. 😉
 
 Anyone found to have breached the rules may face [punishment as described below](#punishments).
 
@@ -84,7 +87,7 @@ Anyone found to have breached the rules may face [punishment as described below]
 
 <span id="6a"><a href="#6a">6a.</a> Griefing and raiding are not allowed (we have world interaction logs)</span>
 
-<span id="6b"><a href="#6b">6b.</a> If someone raids or griefs you, alert staff immediately in-game or on [Discord](https://discord.left4craft.org) (`@Staff`)</span>
+<span id="6b"><a href="#6b">6b.</a> If someone raids or griefs you, alert staff immediately in-game or on [Discord](https://l4c.link/discord) (`@Staff`)</span>
 
 <span id="6c"><a href="#6c">6c.</a> If you have found an area that is obviously player built but not claimed, leave it alone. Finding it doesn't make it yours</span>
 
@@ -137,4 +140,4 @@ You may be able to [appeal](https://l4c.link/appeal) your punishment **once**.
 | Raiding                                 | 1w ban - 1mo ban                | perm ban                        |
 
 !!! note
-	If you don't know what the duration codes mean, you can take a peek at the [staff guide](/staff-guide). The staff guide may also have more detailed outline of punishments for the number of offences and severity.
+	If you don't know what the duration codes mean, you can take a peek at the [staff guide](staff-guide/index.md). The staff guide may also have more detailed outline of punishments for the number of offences and severity.

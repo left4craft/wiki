@@ -31,9 +31,9 @@ for (const name of ['@fontsource-variable/plus-jakarta-sans', '@fontsource/jerse
   copyFileSync(`node_modules/${name}/LICENSE`, join(out, 'assets', name.split('/').at(-1) + '-LICENSE.txt'))
 }
 
-function pageData({ html, updated, ...meta }) {
+function pageData({ html, updated, titleOverride, ...meta }) {
   // Left4Status identifies the homepage by its title in the initial HTML.
-  const documentTitle = meta.path === '/' ? site.name : meta.title + ' · ' + site.name
+  const documentTitle = meta.path === '/' ? site.name : (titleOverride || meta.title) + ' · ' + site.name
   return {
     ...meta,
     documentTitle,

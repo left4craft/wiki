@@ -8,7 +8,19 @@
   <meta name="theme-color" content="#102625">
   <title>{{ route.data.documentTitle | e }}</title>
   <meta name="description" content="{{ route.data.description | e }}">
-  {% if page %}<link rel="canonical" href="{{ page.canonical_url | e }}">{% endif %}
+  {% if page %}
+  <link rel="canonical" href="{{ page.canonical_url | e }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ wiki.site.name | e }}">
+  <meta property="og:title" content="{{ route.data.documentTitle | e }}">
+  <meta property="og:description" content="{{ route.data.description | e }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+  <meta property="og:image" content="{{ config.site_url | trim('/') }}/img/brand.png">
+  <meta property="og:image:alt" content="Left4Craft logo">
+  <meta name="twitter:card" content="summary">
+  {% else %}
+  <meta name="robots" content="noindex">
+  {% endif %}
   <link rel="icon" type="image/png" href="/img/brand.png">
   <link rel="preconnect" href="https://www.left4craft.org">
   {% for font in wiki.fonts %}<link rel="preload" href="{{ font }}" as="font" type="font/woff2" crossorigin>{% endfor %}

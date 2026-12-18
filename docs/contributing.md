@@ -1,3 +1,6 @@
+---
+description: Help other Left4Craft players by improving the wiki. Find the guide to previewing edits and references for Markdown and MkDocs.
+---
 # Contributing
 
 ## Why contribute

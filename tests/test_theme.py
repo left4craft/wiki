@@ -15,6 +15,8 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.descriptions = []
+        self.canonicals = []
         self.classes = set()
         self.titles = 0
         self.feed(path.read_text(encoding="utf-8"))
@@ -26,6 +28,10 @@ class Page(HTMLParser):
         self.classes.update(attrs.get("class", "").split())
         if tag == "h1":
             self.titles += 1
+        if tag == "meta" and attrs.get("name") == "description":
+            self.descriptions.append(attrs["content"])
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs["href"])
         for key in ("href", "src"):
             if key in attrs:
                 self.links.append(attrs[key])
@@ -64,6 +70,18 @@ class ThemeTests(unittest.TestCase):
         self.assertIn("l4c-steps", self.pages["/old-worlds"].classes)
         self.assertIn("l4c-command", self.pages["/staff-guide/core"].classes)
 
+    def test_search_metadata(self):
+        seen = set()
+        for path, page in self.pages.items():
+            with self.subTest(path=path):
+                canonical = "https://wiki.left4craft.org" + path.rstrip("/") + "/"
+                self.assertEqual(page.canonicals, [canonical])
+                self.assertEqual(len(page.descriptions), 1)
+                description = page.descriptions[0].strip()
+                self.assertTrue(description)
+                self.assertNotIn(description, seen)
+                seen.add(description)
+
     def test_internal_links_and_assets(self):
         for path, page in self.pages.items():
             for link in page.links:
@@ -72,6 +90,7 @@ class ThemeTests(unittest.TestCase):
                     continue
                 target = unquote(url.path).rstrip("/") or "/"
                 if target in self.pages:
+                    self.assertTrue(url.path.endswith("/"), (path, link))
                     if url.fragment:
                         self.assertIn(unquote(url.fragment), self.pages[target].ids, (path, link))
                 else:

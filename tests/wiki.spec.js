@@ -1,5 +1,43 @@
 import { expect, test } from '@playwright/test'
 
+test('images and their links cannot be dragged after navigation', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.l4c-mode').first()).toHaveAttribute('draggable', 'false')
+  await page.locator('#groups a[href="/rules/"]').click()
+  await expect(page).toHaveURL(/\/rules\/$/)
+  await expect(page.locator('.l4c-brand img')).toHaveAttribute('draggable', 'false')
+  const results = await page.evaluate(() => {
+    const article = document.querySelector('article')
+    const link = article.appendChild(document.createElement('a'))
+    link.href = '/'
+    const image = link.appendChild(new Image())
+    const canDrag = (node) => node.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true }))
+    return [image, link, document.querySelector('.l4c-brand'), document.querySelector('.l4c-button')].map(canDrag)
+  })
+  expect(results).toEqual([false, false, false, true])
+})
+
+test('the error page stays out of search and its links open indexable guides', async ({ page }) => {
+  await page.goto('/404.html')
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex')
+  await page.locator('article a[href="/"]').click()
+  await expect(page).toHaveTitle('Left4Craft Wiki')
+  await expect(page.locator('meta[name=robots]')).toHaveCount(0)
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://wiki.left4craft.org/')
+})
+
+test('the rules emoji stays inline at the surrounding text size', async ({ page }) => {
+  await page.goto('/rules/', { waitUntil: 'domcontentloaded' })
+  const paragraph = page.locator('article p').filter({ hasText: '😉' })
+  await expect(paragraph).toBeVisible()
+  await expect(paragraph.locator('img')).toHaveCount(0)
+  for (const width of [1280, 380, 375]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+})
+
 test('guides, search and history share a single React app', async ({ page }) => {
   const documents = []
   const errors = []
@@ -11,18 +49,23 @@ test('guides, search and history share a single React app', async ({ page }) => 
   const header = await page.locator('header').elementHandle()
   await page.locator('.l4c-mode').first().click()
   await expect(page).toHaveURL(/\/gamemodes\/survival\/$/)
-  await page.locator('article').getByRole('link', { name: 'Grief Prevention claims' }).click()
-  await expect(page).toHaveTitle('Grief Prevention · Left4Craft Wiki')
+  await page.locator('article').getByRole('link', { name: 'GriefPrevention commands and land claims' }).click()
+  await expect(page).toHaveTitle('GriefPrevention commands and land claims · Left4Craft Wiki')
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /golden shovel/)
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', await page.title())
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /golden shovel/)
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://wiki.left4craft.org/claims/')
   await page.getByRole('searchbox').fill('/whisper')
   await page.locator('#matches a').click()
   await expect(page).toHaveURL(/\/essentials\/#left4chat-commands$/)
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /Left4Chat/)
   await expect(page.locator('#left4chat-commands')).toBeInViewport()
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
     'https://wiki.left4craft.org/essentials/',
   )
   await page.goBack()
-  await expect(page.locator('h1')).toContainText('Grief Prevention')
+  await expect(page.locator('h1')).toContainText('How to claim land on Left4Craft')
   await page.goForward()
   await expect(page.locator('#left4chat-commands')).toBeInViewport()
   await page.locator('header').getByRole('link', { name: 'Wiki' }).click()

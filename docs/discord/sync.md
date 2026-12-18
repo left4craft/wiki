@@ -1,3 +1,7 @@
+---
+document_title: How to link Discord and Minecraft
+description: Message Left4Bot to link your Discord and Minecraft accounts on Left4Craft. Follow the in-game steps and find help if channels are still locked.
+---
 # Sync
 
 To get full access to the Discord server you must connect your Discord and Minecraft accounts so your role can be synced.

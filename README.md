@@ -8,6 +8,8 @@ Use **Edit this page** below an article to open its Markdown file on GitHub. For
 
 Add new guides under `docs/`. For example, `docs/gamemodes/survival.md` becomes `/gamemodes/survival/`. Use `index.md` for a folder's landing page. Start with a level-one heading and use relative links such as `[Rules](../rules.md#rules)`. MkDocs discovers pages and builds the navigation and search index automatically. A folder's optional `.pages` file controls ordering and section titles. Adding a page requires no React changes.
 
+Add a short, unique `description` in the Markdown file’s YAML front matter. An optional `document_title` sets a more specific browser title while keeping the heading and navigation label short. See [the claims guide](docs/claims.md) for an example.
+
 The wiki supports [PyMdown](https://facelessuser.github.io/pymdown-extensions/), including admonitions, expandable details, keyboard shortcuts and emoji. Preserve heading IDs when renaming sections so existing links still work. The home page cards use the `modes` list and `<!-- game modes -->` marker in `docs/index.md`.
 
 ## Build locally

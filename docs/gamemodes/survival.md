@@ -1,14 +1,18 @@
+---
+document_title: Survival commands and guides
+description: Join Left4Craft Survival with /survival, find guides to protecting land and trading items, and learn how to turn TreeAssist on or off.
+---
 # Survival
 
 !!! hint "How to join"
 	Type `/survival` to join the Survival server
 
-Survival is the Left4Craft's primary gamemode. There are many features and commands that may be helpful to know about.
+Survival is Left4Craft's primary gamemode. There are many features and commands that may be helpful to know about.
 
 The following pages relate to the Survival gamemode:
 
-- [Essentials](/essentials) - All of the basic commands
-- [Grief Prevention claims](/claims) - Prevent other players tampering with your stuff
-- [Economy](/economy) - Sell/buy items to/from the server and players
+- [Essentials](../essentials.md) - All of the basic commands
+- [GriefPrevention commands and land claims](../claims.md) - Prevent other players tampering with your stuff
+- [Economy](../economy.md) - Sell/buy items to/from the server and players
 
-Survival has **TreeAssist** which will let your cut down trees quicker. You can turn it off with `/treeassist toggle`.
+Survival has **TreeAssist** which will let you cut down trees quicker. You can turn it off with `/treeassist toggle`.

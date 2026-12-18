@@ -1,4 +1,5 @@
 ---
+description: Get started on the Left4Craft Minecraft server. Find the rules, game modes and commands for claiming land, trading items and messaging friends.
 title: Home
 authors:
   - eartharoid
@@ -12,7 +13,7 @@ modes:
     url: gamemodes/creative/
     description: Design and build on your own plot.
   - id: partygames
-    name: Partygames
+    name: Party Games
     url: gamemodes/partygames/
     description: Play minigames with friends.
 ---
