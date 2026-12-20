@@ -10,6 +10,8 @@ Add new guides under `docs/`. For example, `docs/gamemodes/survival.md` becomes 
 
 Add a short, unique `description` in the Markdown file’s YAML front matter. An optional `document_title` sets a more specific browser title while keeping the heading and navigation label short. See [the claims guide](docs/claims.md) for an example.
 
+For a substantive guide, set `article_published` to the first publication date in YYYY-MM-DD format. Existing guides use the date the first usable instructions reached `master`, with the source commit in a YAML comment. Leave this field out for indexes, policies, stubs, and pages without a verified date. It enables Article metadata in static HTML and during navigation. The last updated date comes from the file’s Git revision and is omitted for untracked files or shallow clones.
+
 The wiki supports [PyMdown](https://facelessuser.github.io/pymdown-extensions/), including admonitions, expandable details, keyboard shortcuts and emoji. Preserve heading IDs when renaming sections so existing links still work. The home page cards use the `modes` list and `<!-- game modes -->` marker in `docs/index.md`.
 
 ## Build locally

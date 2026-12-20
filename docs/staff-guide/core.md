@@ -1,4 +1,5 @@
 ---
+article_published: 2021-12-08 # ba98556
 document_title: CoreProtect commands for staff
 description: Learn how Left4Craft staff use CoreProtect to inspect blocks, look up player activity, roll back damage and restore changes on the Minecraft server.
 ---

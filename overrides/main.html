@@ -10,7 +10,7 @@
   <meta name="description" content="{{ route.data.description | e }}">
   {% if page %}
   <link rel="canonical" href="{{ page.canonical_url | e }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{ 'article' if route.data.published else 'website' }}">
   <meta property="og:site_name" content="{{ wiki.site.name | e }}">
   <meta property="og:title" content="{{ route.data.documentTitle | e }}">
   <meta property="og:description" content="{{ route.data.description | e }}">

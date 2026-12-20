@@ -1,4 +1,5 @@
 ---
+article_published: 2020-07-06 # 55ec819
 description: Help other Left4Craft players by improving the wiki. Find the guide to previewing edits and references for Markdown and MkDocs.
 ---
 # Contributing

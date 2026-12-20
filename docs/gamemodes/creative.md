@@ -1,4 +1,5 @@
 ---
+article_published: 2020-07-06 # 55ec819
 document_title: Creative plot commands and permissions
 description: Claim a 101 × 101 plot on Left4Craft Creative. Compare /p add and /p trust for building with friends, merge adjacent plots and manage access.
 ---
@@ -27,4 +28,4 @@ Command        |Arguments               |Description|
 
 ## Rank Information
 
-Information on each rank, including how many plots they can claim and world edit permissions, can be found at the [shop](https://www.left4craft.org/shop)
+Compare [subscription ranks](https://www.left4craft.org/shop) to see how many plots you can claim and which ranks include WorldEdit access. If you prefer a one-time purchase, browse [lifetime ranks](https://www.left4craft.org/shop/products).

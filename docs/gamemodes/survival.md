@@ -1,4 +1,5 @@
 ---
+article_published: 2020-07-06 # 55ec819
 document_title: Survival commands and guides
 description: Join Left4Craft Survival with /survival, find guides to protecting land and trading items, and learn how to turn TreeAssist on or off.
 ---

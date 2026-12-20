@@ -1,7 +1,7 @@
 ---
 document_title: LiteBans permissions
-description: Find the link to the LiteBans permissions reference from the Left4Craft staff guide.
+description: Look up which permission each LiteBans command requires in the plugin’s own GitLab wiki, linked from the Left4Craft staff guide.
 ---
-# Litebans
+# LiteBans
 
-<https://gitlab.com/ruany/LiteBans/-/wikis/Permissions>
+Check the [LiteBans permissions reference](https://gitlab.com/ruany/LiteBans/-/wikis/Permissions) to see which permission a command requires.

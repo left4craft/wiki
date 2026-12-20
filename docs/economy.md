@@ -1,4 +1,5 @@
 ---
+article_published: 2020-12-18 # 904c050
 document_title: Survival economy, market and trading commands
 description: Sell items on the Left4Craft market with /mt. Check your balance with /bal or use /trade to exchange items, money, XP or claim blocks with another player.
 ---

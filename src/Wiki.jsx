@@ -77,6 +77,30 @@ function Footer({ site }) {
   )
 }
 
+const organization = {
+  '@type': 'Organization',
+  '@id': portal + '/#organization',
+  name: 'Left4Craft',
+  url: portal + '/',
+  logo: portal + '/images/logo.png',
+  sameAs: ['https://github.com/Left4Craft'],
+}
+
+function StructuredData({ page }) {
+  if (page.path !== '/' && !page.published) return null
+  const entity = page.path === '/' ? organization : {
+    '@type': 'Article',
+    headline: page.headline,
+    description: page.description,
+    mainEntityOfPage: page.canonical,
+    datePublished: page.published,
+    dateModified: page.modified || undefined,
+    publisher: organization,
+  }
+  const json = JSON.stringify({ '@context': 'https://schema.org', ...entity }).replace(/</g, '\\u003c')
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
+}
+
 function ArticlePage({ page, manifest }) {
   if (!page.content)
     return (
@@ -104,7 +128,7 @@ function ArticlePage({ page, manifest }) {
       updated={
         page.updated && (
           <span>
-            Last updated <Content nodes={page.updated} />
+            Last updated <time dateTime={page.modified}><Content nodes={page.updated} /></time>
           </span>
         )
       }
@@ -149,6 +173,7 @@ function Wiki({ site, prefetch }) {
     document.title = page.documentTitle
     document.querySelector('meta[name="description"]').content = page.description
     if (page.canonical) {
+      document.querySelector('meta[property="og:type"]').content = page.published ? 'article' : 'website'
       document.querySelector('meta[property="og:title"]').content = page.documentTitle
       document.querySelector('meta[property="og:description"]').content = page.description
       document.querySelector('meta[property="og:url"]').content = page.canonical
@@ -193,6 +218,7 @@ function Wiki({ site, prefetch }) {
       <main aria-busy={navigation.state !== 'idle'}>
         <Guides groups={site.groups} active={page.path} />
         <div id="article" ref={article} tabIndex={-1}>
+          <StructuredData page={page} />
           <ArticlePage key={page.path} page={page} manifest={site.routes} />
         </div>
         {page.headings?.length > 0 && <PageContents key={page.path} headings={page.headings} />}

@@ -1,4 +1,5 @@
 ---
+article_published: 2021-12-17 # 38e0625
 document_title: How to link Discord and Minecraft
 description: Message Left4Bot to link your Discord and Minecraft accounts on Left4Craft. Follow the in-game steps and find help if channels are still locked.
 ---

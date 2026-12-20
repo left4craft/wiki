@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+from datetime import date
 from functools import cache
 from html import unescape
 from pathlib import Path
@@ -34,7 +35,12 @@ def headings(items):
         yield from headings(item.children)
 
 
-def document(page, config):
+def document(page, config, full_history):
+    published = page.meta.get("article_published")
+    modified = None
+    # The date plugin can fall back to build time for untracked files.
+    if full_history and page.meta.get("git_revision_date_localized_hash"):
+        modified = page.meta["git_revision_date_localized_raw_iso_date"]
     return {
         "path": page.abs_url,
         "title": unescape(page.title),
@@ -42,7 +48,9 @@ def document(page, config):
         "canonical": page.canonical_url,
         "description": page.meta.get("description") or config.site_description,
         "editHref": page.edit_url,
-        "updated": page.meta.get("git_revision_date_localized"),
+        "published": date.fromisoformat(str(published)).isoformat() if published else None,
+        "modified": modified,
+        "updated": page.meta.get("git_revision_date_localized") if modified else None,
         "previous": link(page.previous_page),
         "next": link(page.next_page),
         "headings": list(headings(page.toc)),
@@ -69,11 +77,14 @@ def build(config, files, nav):
         for file in files.documentation_pages(inclusion=InclusionLevel.is_in_serve)
         if file.page and file.page.content is not None
     ]
+    full_history = subprocess.check_output(
+        ["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, text=True
+    ).strip() == "false"
     data = {
         "name": config.site_name,
         "repo": config.repo_url,
         "groups": list(groups(nav)),
-        "pages": [document(page, config) for page in pages],
+        "pages": [document(page, config, full_history) for page in pages],
     }
     try:
         result = subprocess.run(

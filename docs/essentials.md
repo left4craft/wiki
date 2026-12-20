@@ -1,4 +1,5 @@
 ---
+article_published: 2021-12-17 # a9a5bce
 document_title: EssentialsX and private message commands
 description: Find EssentialsX commands for Left4Craft Survival and Creative. Learn how to send a private message with /msg and reply with /r in Left4Chat.
 ---

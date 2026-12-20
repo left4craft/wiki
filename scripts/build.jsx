@@ -33,9 +33,11 @@ for (const name of ['@fontsource-variable/plus-jakarta-sans', '@fontsource/jerse
 
 function pageData({ html, updated, titleOverride, ...meta }) {
   // Left4Status identifies the homepage by its title in the initial HTML.
-  const documentTitle = meta.path === '/' ? site.name : (titleOverride || meta.title) + ' · ' + site.name
+  const headline = titleOverride || meta.title
+  const documentTitle = meta.path === '/' ? site.name : headline + ' · ' + site.name
   return {
     ...meta,
+    headline,
     documentTitle,
     content: html == null ? null : compile(html, meta.headings),
     updated: updated && compile(updated),

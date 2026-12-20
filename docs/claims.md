@@ -1,4 +1,5 @@
 ---
+article_published: 2020-10-01 # b4fc34b
 title: Land claims
 document_title: GriefPrevention commands and land claims
 description: Protect your first home on Left4Craft with a chest. Learn how to mark a claim with a golden shovel, check its boundaries and give friends building access.

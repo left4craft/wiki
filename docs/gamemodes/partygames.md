@@ -1,4 +1,5 @@
 ---
+article_published: 2021-05-07 # 2586233
 document_title: How to play and score in Party Games
 description: Join Party Games on Left4Craft with /partygames. Four players start a six-game rotation. Learn how scoring works and what to do in each minigame.
 ---
