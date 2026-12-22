@@ -19,7 +19,7 @@ modes:
 ---
 # Left4Craft Wiki {#home}
 
-New to Left4Craft? Start with [how to join](welcome.md#how-to-join) and read the [server rules](rules.md). You can also visit the [Left4Craft portal](https://www.left4craft.org).
+New to Left4Craft? Start with [how to join](welcome.md#how-to-join) and read the [server rules](rules.md). You can also visit the [Left4Craft portal](https://www.left4craft.com).
 
 ## Game modes {#welcome-to-left4crafts-wiki}
 

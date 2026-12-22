@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wiki.left4craft.org/sitemap.xml
+Sitemap: https://wiki.left4craft.com/sitemap.xml

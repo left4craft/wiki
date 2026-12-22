@@ -98,7 +98,7 @@ class ThemeTests(unittest.TestCase):
         seen = set()
         for path, page in self.pages.items():
             with self.subTest(path=path):
-                canonical = "https://wiki.left4craft.org" + path.rstrip("/") + "/"
+                canonical = "https://wiki.left4craft.com" + path.rstrip("/") + "/"
                 self.assertEqual(page.canonicals, [canonical])
                 self.assertEqual(len(page.descriptions), 1)
                 description = page.descriptions[0].strip()
@@ -110,7 +110,7 @@ class ThemeTests(unittest.TestCase):
     def test_structured_data(self):
         organization, = self.pages["/"].structured_data
         self.assertEqual(organization["@type"], "Organization")
-        self.assertEqual(organization["@id"], "https://www.left4craft.org/#organization")
+        self.assertEqual(organization["@id"], "https://www.left4craft.com/#organization")
         guides = {
             "/claims", "/contributing", "/discord/sync", "/economy", "/essentials",
             "/gamemodes/creative", "/gamemodes/partygames", "/gamemodes/survival",
@@ -136,7 +136,7 @@ class ThemeTests(unittest.TestCase):
                 elif path != "/":
                     self.assertFalse(page.structured_data)
         self.assertFalse(Page(SITE / "404.html").structured_data)
-        self.assertIn("https://www.left4craft.org/shop/products", self.pages["/gamemodes/creative"].links)
+        self.assertIn("https://www.left4craft.com/shop/products", self.pages["/gamemodes/creative"].links)
 
     def test_internal_links_and_assets(self):
         for path, page in self.pages.items():

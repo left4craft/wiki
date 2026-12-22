@@ -1,6 +1,6 @@
 # Left4Craft Wiki
 
-[Read the wiki](https://wiki.left4craft.org) · [Contributing guide](https://wiki.left4craft.org/contributing/)
+[Read the wiki](https://wiki.left4craft.com) · [Contributing guide](https://wiki.left4craft.com/contributing/)
 
 ## How to edit
 
@@ -55,4 +55,4 @@ The [left4craft-wiki Pages project](https://left4craft-wiki.pages.dev/) uses Clo
 
 Keep automatic dependency installation enabled for both `requirements.txt` and `package-lock.json`, including dev dependencies. Use `PYTHON_VERSION=3.13` and `NODE_VERSION=24` for production and preview builds. Pushes to `master` publish the site. Other branches get preview deployments.
 
-The custom domain is `wiki.left4craft.org`. Its [Pages configuration](https://developers.cloudflare.com/pages/configuration/custom-domains/) requires both the domain association in Pages and a `wiki` CNAME pointing to `left4craft-wiki.pages.dev` in the `left4craft.org` zone. To troubleshoot, compare the home page, search, and a nested page like `/gamemodes/survival/` on both hosts over HTTPS.
+The custom domain is `wiki.left4craft.com`. Its [Pages configuration](https://developers.cloudflare.com/pages/configuration/custom-domains/) requires both the domain association in Pages and a `wiki` CNAME pointing to `left4craft-wiki.pages.dev` in the `left4craft.com` zone. To troubleshoot, compare the home page, search, and a nested page like `/gamemodes/survival/` on both hosts over HTTPS.

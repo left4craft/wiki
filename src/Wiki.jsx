@@ -13,7 +13,7 @@ import { ArrowRight } from 'lucide-react'
 import { Content } from './Content.jsx'
 import { Guides, PageContents } from './Navigation.jsx'
 
-const portal = 'https://www.left4craft.org'
+const portal = 'https://www.left4craft.com'
 const headerLinks = [
   { href: portal + '/#survival', label: 'Game modes' },
   { href: portal + '/vote', label: 'Vote' },
@@ -59,7 +59,7 @@ function Footer({ site }) {
     { href: portal + '/#community', label: 'Community' },
     { href: '/rules/', label: 'Rules' },
     { href: portal + '/punishments', label: 'Punishments' },
-    { href: 'https://status.left4craft.org/', label: 'Status' },
+    { href: 'https://status.left4craft.com/', label: 'Status' },
     { href: site.repo, label: 'GitHub' },
     { href: portal + '/tos', label: 'Terms of service' },
     { href: portal + '/privacy', label: 'Privacy' },

@@ -65,7 +65,7 @@ const handler = createStaticHandler(
 )
 const rendered = {}
 for (const [path, data] of documents) {
-  const context = await handler.query(new Request(new URL(path, 'https://wiki.left4craft.org')))
+  const context = await handler.query(new Request(new URL(path, 'https://wiki.left4craft.com')))
   if (context.errors) throw Object.values(context.errors)[0]
   const router = createStaticRouter(handler.dataRoutes, context)
   const html = renderToString(<StaticRouterProvider router={router} context={context} hydrate={false} />)

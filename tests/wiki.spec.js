@@ -23,7 +23,7 @@ test('the error page stays out of search and its links open indexable guides', a
   await page.locator('article a[href="/"]').click()
   await expect(page).toHaveTitle('Left4Craft Wiki')
   await expect(page.locator('meta[name=robots]')).toHaveCount(0)
-  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://wiki.left4craft.org/')
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://wiki.left4craft.com/')
 })
 
 test('the rules emoji stays inline at the surrounding text size', async ({ page }) => {
@@ -58,7 +58,7 @@ test('guides, search and history share a single React app', async ({ page }) => 
   const guide = await metadata()
   expect(guide).toMatchObject({
     '@type': 'Article',
-    mainEntityOfPage: 'https://wiki.left4craft.org/claims/',
+    mainEntityOfPage: 'https://wiki.left4craft.com/claims/',
     datePublished: '2020-10-01',
   })
   const updated = page.locator('article time')
@@ -66,20 +66,20 @@ test('guides, search and history share a single React app', async ({ page }) => 
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /golden shovel/)
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', await page.title())
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /golden shovel/)
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://wiki.left4craft.org/claims/')
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://wiki.left4craft.com/claims/')
   await page.getByRole('searchbox').fill('/whisper')
   await page.locator('#matches a').click()
   await expect(page).toHaveURL(/\/essentials\/#left4chat-commands$/)
-  expect((await metadata()).mainEntityOfPage).toBe('https://wiki.left4craft.org/essentials/')
+  expect((await metadata()).mainEntityOfPage).toBe('https://wiki.left4craft.com/essentials/')
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /Left4Chat/)
   await expect(page.locator('#left4chat-commands')).toBeInViewport()
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
-    'https://wiki.left4craft.org/essentials/',
+    'https://wiki.left4craft.com/essentials/',
   )
   await page.goBack()
   await expect(page.locator('h1')).toContainText('How to claim land on Left4Craft')
-  expect((await metadata()).mainEntityOfPage).toBe('https://wiki.left4craft.org/claims/')
+  expect((await metadata()).mainEntityOfPage).toBe('https://wiki.left4craft.com/claims/')
   await page.goForward()
   await expect(page.locator('#left4chat-commands')).toBeInViewport()
   await page.locator('header').getByRole('link', { name: 'Wiki' }).click()
@@ -97,7 +97,7 @@ test('mobile navigation and in-page links', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/welcome/')
   await page.getByRole('button', { name: 'Menu' }).click()
-  await expect(page.locator('header a[href="https://www.left4craft.org/shop"]')).toBeVisible()
+  await expect(page.locator('header a[href="https://www.left4craft.com/shop"]')).toBeVisible()
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Guides' }).click()
   await page.locator('#groups').getByText('Old worlds').click()
