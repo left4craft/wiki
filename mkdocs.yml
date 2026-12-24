@@ -5,7 +5,7 @@ site_author: Left4Craft
 site_url: https://wiki.left4craft.com
 
 # Repository
-edit_uri: edit/master/docs/
+edit_uri: edit/main/docs/
 repo_url: https://github.com/left4craft/wiki
 
 theme:

@@ -86,7 +86,7 @@ class ThemeTests(unittest.TestCase):
                     page.classes,
                 )
                 self.assertEqual("git-revision-date-localized-plugin" in page.classes, self.full_history)
-                self.assertTrue(any("/edit/master/docs/" in url for url in page.links))
+                self.assertTrue(any("/edit/main/docs/" in url for url in page.links))
         self.assertIn("l4c-mode", self.pages["/"].classes)
         self.assertIn("l4c-callout", self.pages["/gamemodes/survival"].classes)
         self.assertIn("l4c-disclosure", self.pages["/welcome"].classes)

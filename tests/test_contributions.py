@@ -36,7 +36,7 @@ class ContributionTests(unittest.TestCase):
             article = (site / route / "index.html").read_text()
             self.assertIn('class="l4c-callout"', article)
             self.assertIn('id="more"', article)
-            self.assertIn("/edit/master/docs/more/examples/new-guide.md", article)
+            self.assertIn("/edit/main/docs/more/examples/new-guide.md", article)
             home = (site / "index.html").read_text()
             self.assertLess(home.index("Nested guides"), home.index("Test guide"))
             self.assertLess(home.index("Test guide"), home.index("Alphabetical"))

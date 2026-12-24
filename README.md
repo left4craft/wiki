@@ -10,7 +10,7 @@ Add new guides under `docs/`. For example, `docs/gamemodes/survival.md` becomes 
 
 Add a short, unique `description` in the Markdown file’s YAML front matter. An optional `document_title` sets a more specific browser title while keeping the heading and navigation label short. See [the claims guide](docs/claims.md) for an example.
 
-For a substantive guide, set `article_published` to the first publication date in YYYY-MM-DD format. Existing guides use the date the first usable instructions reached `master`, with the source commit in a YAML comment. Leave this field out for indexes, policies, stubs, and pages without a verified date. It enables Article metadata in static HTML and during navigation. The last updated date comes from the file’s Git revision and is omitted for untracked files or shallow clones.
+For a substantive guide, set `article_published` to the first publication date in YYYY-MM-DD format. Existing guides use the date the first usable instructions reached `main`, with the source commit in a YAML comment. Leave this field out for indexes, policies, stubs, and pages without a verified date. It enables Article metadata in static HTML and during navigation. The last updated date comes from the file’s Git revision and is omitted for untracked files or shallow clones.
 
 The wiki supports [PyMdown](https://facelessuser.github.io/pymdown-extensions/), including admonitions, expandable details, keyboard shortcuts and emoji. Preserve heading IDs when renaming sections so existing links still work. The home page cards use the `modes` list and `<!-- game modes -->` marker in `docs/index.md`.
 
@@ -47,12 +47,12 @@ The [left4craft-wiki Pages project](https://left4craft-wiki.pages.dev/) uses Clo
 | Setting | Value |
 | --- | --- |
 | Project name | `left4craft-wiki` (must match `wrangler.toml`) |
-| Production branch | `master` |
+| Production branch | `main` |
 | Framework preset | None |
 | Root directory | Repository root |
 | Build command | `mkdocs build` |
 | Build output directory | `site` |
 
-Keep automatic dependency installation enabled for both `requirements.txt` and `package-lock.json`, including dev dependencies. Use `PYTHON_VERSION=3.13` and `NODE_VERSION=24` for production and preview builds. Pushes to `master` publish the site. Other branches get preview deployments.
+Keep automatic dependency installation enabled for both `requirements.txt` and `package-lock.json`, including dev dependencies. Use `PYTHON_VERSION=3.13` and `NODE_VERSION=24` for production and preview builds. Pushes to `main` publish the site. Other branches get preview deployments.
 
 The custom domain is `wiki.left4craft.com`. Its [Pages configuration](https://developers.cloudflare.com/pages/configuration/custom-domains/) requires both the domain association in Pages and a `wiki` CNAME pointing to `left4craft-wiki.pages.dev` in the `left4craft.com` zone. To troubleshoot, compare the home page, search, and a nested page like `/gamemodes/survival/` on both hosts over HTTPS.
