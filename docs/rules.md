@@ -5,7 +5,7 @@ description: Read the Left4Craft community rules and see how staff handle violat
 
 Left4Craft is intended to be a safe and friendly community of players of different ages. The rules are enforced to ensure all members are treated fairly and can have fun.
 
-The rules apply to all players/members of the community. Donating does not make you exempt; *however, we're not saying we won't unban you if you donate post-punishment*. 😉
+The rules apply to all players/members of the community.
 
 Anyone found to have breached the rules may face [punishment as described below](#punishments).
 

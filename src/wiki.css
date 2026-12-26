@@ -15,6 +15,7 @@ img { user-select: none; }
 .wiki { min-height: 100svh; display: flex; flex-direction: column; }
 .l4c-header .l4c-brand img { height: auto; }
 .l4c-footer { margin-block: 0; }
+.l4c-footer p { margin: 8px 0 0; }
 .credits { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .credits a { text-decoration: underline; }
 .l4c-header svg, .l4c-article svg { flex: none; }

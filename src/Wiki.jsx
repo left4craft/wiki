@@ -69,10 +69,12 @@ function Footer({ site }) {
       <div className="credits">
         <span>
           © {site.year} <a href="https://github.com/left4craft">Left4Craft</a> ·{' '}
-          <a href="/contributing/">Contribute to the wiki</a>
+          <a href="/contributing/">Contribute to the wiki</a> ·{' '}
+          <a href="mailto:support@left4craft.com">support@left4craft.com</a>
         </span>
         <ThemeToggle theme={theme} onChange={changeTheme} />
       </div>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
     </SiteFooter>
   )
 }

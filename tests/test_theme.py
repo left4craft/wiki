@@ -87,6 +87,7 @@ class ThemeTests(unittest.TestCase):
                 )
                 self.assertEqual("git-revision-date-localized-plugin" in page.classes, self.full_history)
                 self.assertTrue(any("/edit/main/docs/" in url for url in page.links))
+                self.assertIn("mailto:support@left4craft.com", page.links)
         self.assertIn("l4c-mode", self.pages["/"].classes)
         self.assertIn("l4c-callout", self.pages["/gamemodes/survival"].classes)
         self.assertIn("l4c-disclosure", self.pages["/welcome"].classes)
@@ -136,7 +137,6 @@ class ThemeTests(unittest.TestCase):
                 elif path != "/":
                     self.assertFalse(page.structured_data)
         self.assertFalse(Page(SITE / "404.html").structured_data)
-        self.assertIn("https://www.left4craft.com/shop/products", self.pages["/gamemodes/creative"].links)
 
     def test_internal_links_and_assets(self):
         for path, page in self.pages.items():

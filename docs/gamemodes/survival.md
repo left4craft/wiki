@@ -14,6 +14,6 @@ The following pages relate to the Survival gamemode:
 
 - [Essentials](../essentials.md) - All of the basic commands
 - [GriefPrevention commands and land claims](../claims.md) - Prevent other players tampering with your stuff
-- [Economy](../economy.md) - Sell/buy items to/from the server and players
+- [Economy](../economy.md) - Earn money and trade with other players
 
 Survival has **TreeAssist** which will let you cut down trees quicker. You can turn it off with `/treeassist toggle`.

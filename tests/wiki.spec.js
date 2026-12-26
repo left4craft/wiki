@@ -26,11 +26,8 @@ test('the error page stays out of search and its links open indexable guides', a
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://wiki.left4craft.com/')
 })
 
-test('the rules emoji stays inline at the surrounding text size', async ({ page }) => {
+test('the rules fit narrow screens', async ({ page }) => {
   await page.goto('/rules/', { waitUntil: 'domcontentloaded' })
-  const paragraph = page.locator('article p').filter({ hasText: '😉' })
-  await expect(paragraph).toBeVisible()
-  await expect(paragraph.locator('img')).toHaveCount(0)
   for (const width of [1280, 380, 375]) {
     await page.setViewportSize({ width, height: 800 })
     await page.evaluate(() => document.fonts.ready)

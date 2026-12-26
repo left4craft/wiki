@@ -34,7 +34,7 @@ You can open this menu at any time by typing `/game`, or go directly to the serv
 
 ## Survival
 
-Place your first chest on unclaimed ground in [Survival](gamemodes/survival.md) to [protect a 9 × 9 area](claims.md). You can sell items on the [player market](economy.md) while you’re offline.
+Place your first chest on unclaimed ground in [Survival](gamemodes/survival.md) to [protect a 9 × 9 area](claims.md). Use [`/trade`](economy.md#trade) to exchange items or money with another player.
 
 ## Creative
 

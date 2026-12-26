@@ -28,4 +28,4 @@ Command        |Arguments               |Description|
 
 ## Rank Information
 
-Compare [subscription ranks](https://www.left4craft.com/shop) to see how many plots you can claim and which ranks include WorldEdit access. If you prefer a one-time purchase, browse [lifetime ranks](https://www.left4craft.com/shop/products).
+[Patrons](https://www.left4craft.com/shop) get 16 plots instead of 4. WorldEdit is free for everyone.
