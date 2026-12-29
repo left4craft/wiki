@@ -34,7 +34,7 @@ You can open this menu at any time by typing `/game`, or go directly to the serv
 
 ## Survival
 
-Place your first chest on unclaimed ground in [Survival](gamemodes/survival.md) to [protect a 9 × 9 area](claims.md). Use [`/trade`](economy.md#trade) to exchange items or money with another player.
+Place your first chest on unclaimed ground in [Survival](gamemodes/survival.md) to [protect a 9 × 9 area](claims.md). Pay other players with `/pay`, or [trade items with a sign](economy.md#trade).
 
 ## Creative
 

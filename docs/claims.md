@@ -35,7 +35,6 @@ On Left4Craft, `/kit claim` gives you a golden shovel once a day. Use these comm
 | `/containertrust` | Let a player use buttons, levers, beds, crafting gear, containers and animals. |
 | `/untrust` | Revoke a player’s permissions in your claim. |
 | `/buyclaimblocks` | Buy claim blocks for one credit each. |
-| `/sellclaimblocks` | Sell claim blocks for one credit each. |
 | `/subdivideclaim` | Switch your shovel to subdivision mode to split a claim into smaller areas. |
 | `/claimexplosions` | Turn explosions on or off in a claim. |
 | `/abandonclaim` | Delete a land claim. |
