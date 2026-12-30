@@ -28,4 +28,4 @@ Command        |Arguments               |Description|
 
 ## Rank Information
 
-[Patrons](https://www.left4craft.com/shop) get 16 plots instead of 4. WorldEdit is free for everyone.
+Get 16 plots instead of 4 with [a 6-week voting streak or Patron](../voting.md#perks). WorldEdit is free for everyone.

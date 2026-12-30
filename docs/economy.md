@@ -5,14 +5,14 @@ description: Earn money on Left4Craft by voting and counting in Discord. Check y
 ---
 # Economy
 
-Money can be earned by [voting](https://www.left4craft.com/vote), trading with players or participating in [count to a million](https://discord.com/channels/424571587413540874/779454172826697728) in the Discord server.
+Money can be earned by [voting](voting.md), trading with players or participating in [count to a million](https://discord.com/channels/424571587413540874/779454172826697728) in the Discord server.
 
 Pay another player with `/pay`, or trade items with a [`[Trade]` sign](#trade).
 
 ## Earnings per action
 | Action                     | Earnings             |
 | -------------------------- | -------------------- |
-| Voting                     | $100                 |
+| Voting                     | $100 per site        |
 | Discord count to a million | Sometimes $25 or $50 |
 
 ## Commands
