@@ -117,6 +117,7 @@ class ThemeTests(unittest.TestCase):
             "/staff-guide", "/staff-guide/chat", "/staff-guide/core", "/staff-guide/litebans",
             "/staff-guide/scenarios", "/voting", "/welcome",
         }
+        self.assertLessEqual(guides, self.pages.keys())
         for path, page in self.pages.items():
             with self.subTest(path=path):
                 self.assertEqual(len(page.times), 1 if self.full_history else 0)
