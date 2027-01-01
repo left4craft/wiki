@@ -8,9 +8,11 @@ Use **Edit this page** below an article to open its Markdown file on GitHub. For
 
 Add new guides under `docs/`. For example, `docs/gamemodes/survival.md` becomes `/gamemodes/survival/`. Use `index.md` for a folder's landing page. Start with a level-one heading and use relative links such as `[Rules](../rules.md#rules)`. MkDocs discovers pages and builds the navigation and search index automatically. A folder's optional `.pages` file controls ordering and section titles. Adding a page requires no React changes.
 
-Add a short, unique `description` in the Markdown file’s YAML front matter. An optional `document_title` sets a more specific browser title while keeping the heading and navigation label short. See [the claims guide](docs/claims.md) for an example.
+Add a unique `description` of 100 to 160 characters in the Markdown file’s YAML front matter. The tests require at least 100. An optional `document_title` sets a more specific browser title while keeping the heading and navigation label short. See [the claims guide](docs/claims.md) for an example.
 
-For a substantive guide, set `article_published` to the first publication date in YYYY-MM-DD format. Existing guides use the date the first usable instructions reached `main`, with the source commit in a YAML comment. Leave this field out for indexes, policies, stubs, and pages without a verified date. It enables Article metadata in static HTML and during navigation. The last updated date comes from the file’s Git revision and is omitted for untracked files or shallow clones.
+For a guide, including a short page or a folder’s landing page, set `article_published` to the first publication date in YYYY-MM-DD format. Existing guides use the date the first usable instructions reached `main`, with the source commit in a YAML comment. Leave this field out for the home page, policies and pages without a verified date. It enables Article metadata in static HTML and during navigation. When you add it to a page, also add the page’s path to `guides` in `tests/test_theme.py`. The last updated date comes from the file’s Git revision and is omitted for untracked files or shallow clones.
+
+`docs/007a21589d930d4a6b16b4510a415cfe.txt` is the public [IndexNow](https://www.indexnow.org) key, shared with the main website. Keep the file so search engines accept submissions for this host.
 
 The wiki supports [PyMdown](https://facelessuser.github.io/pymdown-extensions/), including admonitions, expandable details, keyboard shortcuts and emoji. Preserve heading IDs when renaming sections so existing links still work. The home page cards use the `modes` list and `<!-- game modes -->` marker in `docs/index.md`.
 

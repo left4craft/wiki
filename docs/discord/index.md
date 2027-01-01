@@ -1,4 +1,5 @@
 ---
+article_published: 2021-12-17 # 38e0625
 description: Join the Left4Craft Discord server and connect your Minecraft account to access channels, sync your rank and chat with players in game.
 ---
 # Discord server

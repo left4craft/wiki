@@ -1,6 +1,7 @@
 ---
+article_published: 2026-12-30 # 3c6c9a1
 document_title: Voting streaks and perks
-description: Vote for Left4Craft on 3 sites a day to build a streak. An 8-week streak gets you Patron.
+description: Vote for Left4Craft on 3 sites a day to build a streak. Look up the perk for each week, what happens if you miss a day and the streak commands.
 ---
 # Voting
 
