@@ -1,4 +1,5 @@
 ---
+article_published: 2021-12-17 # 38e0625
 document_title: Discord bot commands
 description: Find the help commands for Left4Bot, Left4Music and Minecord and see where to use them on the Left4Craft Discord server.
 ---

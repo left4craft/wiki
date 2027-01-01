@@ -103,19 +103,19 @@ class ThemeTests(unittest.TestCase):
                 self.assertEqual(page.canonicals, [canonical])
                 self.assertEqual(len(page.descriptions), 1)
                 description = page.descriptions[0].strip()
-                self.assertTrue(description)
+                self.assertGreaterEqual(len(description), 100)
                 self.assertNotIn(description, seen)
                 seen.add(description)
-        self.assertGreaterEqual(len(self.pages["/staff-guide/litebans"].descriptions[0]), 100)
 
     def test_structured_data(self):
         organization, = self.pages["/"].structured_data
         self.assertEqual(organization["@type"], "Organization")
         self.assertEqual(organization["@id"], "https://www.left4craft.com/#organization")
         guides = {
-            "/claims", "/contributing", "/discord/sync", "/economy", "/essentials",
+            "/claims", "/contributing", "/discord", "/discord/bots", "/discord/sync", "/economy", "/essentials",
             "/gamemodes/creative", "/gamemodes/partygames", "/gamemodes/survival",
-            "/staff-guide/core", "/welcome",
+            "/staff-guide", "/staff-guide/chat", "/staff-guide/core", "/staff-guide/litebans",
+            "/staff-guide/scenarios", "/voting", "/welcome",
         }
         for path, page in self.pages.items():
             with self.subTest(path=path):

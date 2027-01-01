@@ -1,4 +1,5 @@
 ---
+article_published: 2021-12-17 # 181c47e
 description: Find the original Left4Craft staff guide and a link to contribute to the wiki’s staff documentation.
 ---
 # Staff guide
